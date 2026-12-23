@@ -1,0 +1,3 @@
+// Known vulnerabilities of an open source package version (npm, PyPI, Go, crates.io, Maven). Input: {"name": "lodash", "ecosystem": "npm", "version": "4.17.15"} Use for: vulnerable package, package vulnerabilities, osv, npm package, pypi package
+const v = await api.osv.package({ name: input.name, ecosystem: input.ecosystem ?? "npm", version: input.version }); const cves = [...new Set(v.flatMap(x => x.aliases.filter(a => a.startsWith("CVE-"))))];
+return { answer: `${input.name} ${input.version ?? "(all versions)"} has ${v.length} known vulnerabilities in OSV${cves.length ? `, including ${cves.slice(0, 6).join(", ")}` : ""}.`, total: v.length, first_10: v.slice(0, 10).map(x => ({ id: x.id, cve: x.aliases.find(a => a.startsWith("CVE-")) ?? null, summary: x.summary })) };

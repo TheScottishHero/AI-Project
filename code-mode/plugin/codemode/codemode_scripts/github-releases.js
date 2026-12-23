@@ -1,0 +1,4 @@
+// How many releases a GitHub project published, in one year or in total, and the newest ones. Input: {"repo": "owner/name", "year": 2026} Use for: how many releases, release history, count releases
+let all = [], page = 1, got; do { got = await api.github.releases({ repo: input.repo, limit: 50, page: page++ }); all.push(...got); } while (got.length === 50 && page <= 20);
+const r = input.year ? all.filter(x => x.when.startsWith(String(input.year))) : all, pre = r.filter(x => x.prerelease).length;
+return { answer: `${input.repo} has ${r.length} releases on GitHub${input.year ? ` published in ${input.year}` : " in total"}${pre ? `, ${pre} of them pre-releases` : ""}.` + (r[0] ? ` Newest: ${r[0].tag} (${r[0].when}).` : ""), releases: r.slice(0, 15).map(x => ({ tag: x.tag, when: x.when, prerelease: x.prerelease })) };

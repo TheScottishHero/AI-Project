@@ -1,0 +1,3 @@
+// Which of several domains was registered first. Input: {"domains": ["bbc.co.uk", "github.com"]} Use for: older domain, registered first, compare domains
+const r = await Promise.all(input.domains.map(d => api.net.domain({ domain: d }).catch(e => ({ domain: d, error: e.message })))), ok = r.filter(x => x.registered).sort((a, b) => a.registered.localeCompare(b.registered));
+return { answer: (ok.length === r.length ? `${ok[0].domain} was registered first. ` : "") + r.map(x => x.registered ? `${x.domain}: ${x.registered}` : `${x.domain}: could not be read`).join(", ") + ".", incomplete: ok.length < r.length, domains: r };

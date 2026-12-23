@@ -1,0 +1,26 @@
+{
+  "_note": "Merge these into your own file. Option names change between versions, so check them against your engine's help. See tuning/HANDOVER.md for what each one does.",
+  "_why": {
+    "model.single_model_mode": "E7",
+    "memory": "E8",
+    "cache": "E2",
+    "idle_timeout": "E6"
+  },
+  "model": {
+    "single_model_mode": true
+  },
+  "memory": {
+    "prefill_memory_guard": true,
+    "memory_guard_tier": "aggressive",
+    "memory_guard_custom_ceiling_gb": 15.5
+  },
+  "cache": {
+    "enabled": true,
+    "hot_cache_only": false,
+    "ssd_cache_max_size": "5GB",
+    "hot_cache_max_size": "512MB"
+  },
+  "idle_timeout": {
+    "idle_timeout_seconds": 900
+  }
+}

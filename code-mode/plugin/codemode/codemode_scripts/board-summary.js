@@ -1,0 +1,4 @@
+// Short state of the kanban board: counts, what is running, what is stuck. Input: {"project": "optional"} Use for: kanban, board status, what is running, blocked cards, project progress
+const c = await api.board.cards({ project: input.project }); const by = {}; for (const x of c) by[x.status] = (by[x.status] ?? 0) + 1;
+const pick = s => c.filter(x => x.status === s).map(x => `${x.id} ${x.title} (${x.assignee})`), run = pick("running"), bad = pick("blocked"), other = c[0] && c[0].board !== "main";
+return { answer: `${other ? "NOTE: the main board could not be reached; this is " + c[0].board + ". " : ""}${c.length} cards: ${Object.entries(by).map(([k, n]) => `${n} ${k}`).join(", ") || "none"}.${run.length ? " Running: " + run.slice(0, 5).join("; ") + "." : ""}`, running: run.slice(0, 15), blocked: bad.slice(0, 15), blocked_total: bad.length };

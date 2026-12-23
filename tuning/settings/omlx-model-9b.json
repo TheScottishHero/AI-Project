@@ -1,0 +1,26 @@
+{
+  "_note": "Merge these into your own file. Option names change between versions, so check them against your engine's help. See tuning/HANDOVER.md for what each one does.",
+  "_why": {
+    "mtp_enabled": "E1",
+    "enable_thinking": "M1",
+    "force_sampling": "M2",
+    "ttl_seconds": "E6"
+  },
+  "models": {
+    "Qwen3.5-9B-oQ4e-mtp": {
+      "mtp_enabled": true,
+      "enable_thinking": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "forced_ct_kwargs": [
+        "enable_thinking"
+      ],
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "force_sampling": true,
+      "ttl_seconds": 1800
+    }
+  }
+}

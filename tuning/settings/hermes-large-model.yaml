@@ -1,0 +1,23 @@
+# Merge into the config.yaml of an agent that runs a bigger model. The letters match tuning/HANDOVER.md.
+model:
+  default: my-big-model
+  provider: custom
+  base_url: http://127.0.0.1:8080/v1
+  context_length: 131072
+
+agent:
+  max_turns: 120                 # A4: coding jobs ran out at 60
+  reasoning_effort: low          # M1: use high for the hardest jobs
+
+platform_toolsets:
+  cli: [terminal, file, web, skills, todo, code_execution, codemode]
+
+tool_loop_guardrails:            # A3
+  hard_stop_enabled: true
+  hard_stop_after:
+    exact_failure: 3
+    same_tool_failure: 4
+    idempotent_no_progress: 4
+
+kanban:
+  max_in_progress: 2             # E4: measure with boardtest.py

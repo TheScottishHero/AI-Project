@@ -1,0 +1,3 @@
+// Compare the exploit chance (EPSS) of several CVEs, highest first. Input: {"cves": ["CVE-2021-44228", "CVE-2019-0708"]} Use for: epss, exploit chance, compare cves, which cve first, prioritise
+const ids = input.cves.map(x => x.toUpperCase()), s = await api.epss.scores({ cves: ids }), r = ids.filter(x => s[x]).sort((a, b) => s[b].epss - s[a].epss);
+return { answer: `Highest: ${r[0]} with EPSS ${s[r[0]]?.epss}. ` + r.slice(1).map(x => `${x} ${s[x].epss}`).join(", ") + (r.length < ids.length ? `. No score yet: ${ids.filter(x => !s[x]).join(", ")}` : ""), scores: Object.fromEntries(r.map(x => [x, s[x].epss])) };

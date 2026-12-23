@@ -1,0 +1,3 @@
+name: codemode
+version: "1.0.0"
+description: "One tool for multi-step API work: the model searches for the calls it needs, then runs one script in a locked sandbox. Read-only, needs Deno."

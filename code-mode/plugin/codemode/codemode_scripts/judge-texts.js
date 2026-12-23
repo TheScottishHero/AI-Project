@@ -1,0 +1,4 @@
+// Ask the local AI the same question about many texts and collect the answers. Input: {"question": "Is this about ransomware? Answer yes or no.", "texts": ["text one", "text two"]} Use for: classify, sort these texts, label each, sentiment, tag each item
+const r = await Promise.all(input.texts.slice(0, 60).map(async (t, i) => ({ n: i + 1, text: t.slice(0, 80), result: (await api.llm.ask({ prompt: `${input.question}\n\nText:\n${t}\n\nReply with the answer only.`, max_tokens: 400 })).trim() })));
+const by = {}; for (const x of r) { const k = x.result.toLowerCase().replace(/[.!]$/, ""); if (k.length < 25) by[k] = (by[k] ?? 0) + 1; }
+return { answer: `${r.length} texts judged${input.texts.length > 60 ? ` (only the first 60 of ${input.texts.length})` : ""}: ${Object.entries(by).map(([k, n]) => `${n} ${k}`).join(", ") || "see results"}.`, results: r };

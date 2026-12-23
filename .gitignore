@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+# your own results and settings stay on your computer
+my-results/
+*.jsonl
+config.json
+.env
+*.key
+*.pem

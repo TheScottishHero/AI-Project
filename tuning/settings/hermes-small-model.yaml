@@ -1,0 +1,46 @@
+# Merge into the config.yaml of an agent that runs a small model (about 14B or less).
+# The letters match tuning/HANDOVER.md. Put your own model name and address in.
+model:
+  default: my-small-model
+  provider: custom
+  base_url: http://127.0.0.1:8084/v1
+  context_length: 65536          # Hermes needs at least 64,000
+
+agent:
+  max_turns: 40                  # A4: ran out at 25
+
+platform_toolsets:
+  cli: [terminal, file, web, skills, todo, codemode]   # A7: leave out tools that always refuse
+
+tools:
+  tool_search:
+    enabled: "off"               # A6: show every tool with its instructions
+
+tool_output:                     # A2
+  max_bytes: 12000
+  max_lines: 250
+  max_line_length: 600
+
+tool_loop_guardrails:            # A3
+  hard_stop_enabled: true
+  hard_stop_after:
+    exact_failure: 3
+    same_tool_failure: 4
+    idempotent_no_progress: 4
+
+compression:                     # A5: only this low if a faster model does the tidying
+  threshold: 0.50
+  threshold_tokens: 16000
+  proactive_prune_tokens: 12000
+
+# A5: point this at your fastest model, or leave it out if you have only one
+# auxiliary:
+#   compression:
+#     provider: custom
+#     model: my-big-model
+#     base_url: http://127.0.0.1:8080/v1
+#     timeout: 240
+
+kanban:
+  max_in_progress: 1             # A8
+  max_in_progress_per_profile: 1

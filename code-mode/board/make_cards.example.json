@@ -1,0 +1,9 @@
+{
+ "lanes": {
+  "heavy": "coder",
+  "light": "helper",
+  "review": "reviewer"
+ },
+ "remote_lanes": {},
+ "check_light": true
+}
