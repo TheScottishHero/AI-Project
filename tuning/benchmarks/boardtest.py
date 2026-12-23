@@ -7,8 +7,8 @@ J = [("roman", "to_roman(n) returns the Roman numeral for an int from 1 to 3999"
 old = open(C, encoding="utf-8").read(); root = tempfile.mkdtemp(prefix="boardtest_"); subprocess.run([H, "kanban", "boards", "create", "speedtest"], capture_output=True, stdin=subprocess.DEVNULL); R = []
 def limit(n): s = open(C, encoding="utf-8").read(); s = re.sub(r"(?m)^(  max_in_progress:|  max_in_progress_per_profile:|  max_spawn:)[ \t]*\d+", lambda m: f"{m[1]} {n}", s); open(C, "w", encoding="utf-8").write(s)
 try:
-    for n in levels:
-        limit(n); time.sleep(17); d = os.path.join(root, f"at{n}").replace("\\", "/"); os.makedirs(d); ids = {}
+    for turn, n in enumerate(levels, 1):   # a level can be given more than once, for more jobs
+        limit(n); time.sleep(17); d = os.path.join(root, f"{turn}-at{n}").replace("\\", "/"); os.makedirs(d); ids = {}
         for name, what, _ in J:
             f = f"{d}/{name}.py"; b = f"Write one Python file: {f}\n\nIt must contain the function {what}.\n\nDeliver exactly what is asked, with the exact names given. Use the standard library only. Put no tests or example calls in the file.\n\nCheck it with a command before you finish: run python -c with a quick example and fix what fails. Then complete the card with one line saying what you made."
             o = k("--board", "speedtest", "create", f"Write {name}.py", "--body", b, "--assignee", who, "--max-runtime", "600", "--json"); ids[re.search(r"t_[0-9a-f]+", o)[0]] = name
