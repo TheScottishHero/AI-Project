@@ -49,3 +49,11 @@ Your numbers will be different. Some settings will not apply to your model or en
 - **Keys and passwords.** Nothing in here needs one. Never paste one into a config file, a card or a chat.
 - **Scripts.** Code mode runs them in a locked box, but read a script before you share it with other agents.
 - **Other people's data.** The free sources that code mode reads have their own terms and limits.
+
+## Watch it
+
+Eight one-minute videos show the ideas and the results: [Run Your Own AI: Explained in 60 Seconds](https://www.youtube.com/playlist?list=PLfNwYneqdlsM).
+
+## Licence
+
+[MIT](LICENSE). Use it, change it and share it for free. It comes with no guarantee.
