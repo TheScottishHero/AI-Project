@@ -16,7 +16,7 @@ def main():
     if not (shutil.which("deno") or os.path.exists("/opt/homebrew/bin/deno")) and not WIN: sys.exit("Deno is missing. Mac: brew install deno   Others: https://deno.com")
     hermes = shutil.which("hermes") or next((p for p in (os.path.join(HOME, "bin", "hermes.exe"), os.path.expanduser("~/.local/bin/hermes")) if os.path.exists(p)), None)
     if not hermes: sys.exit("cannot find the hermes command")
-    names = [None] + (sorted(os.listdir(os.path.join(HOME, "profiles"))) if "--all" in a and os.path.isdir(os.path.join(HOME, "profiles")) else [a[i + 1] for i, x in enumerate(a) if x == "--profile"])
+    names = ([] if "--profile" in a and "--all" not in a else [None]) + (sorted(os.listdir(os.path.join(HOME, "profiles"))) if "--all" in a and os.path.isdir(os.path.join(HOME, "profiles")) else [a[i + 1] for i, x in enumerate(a) if x == "--profile"])
     for n in names:
         d = os.path.join(HOME, "profiles", n) if n else HOME
         if not os.path.exists(os.path.join(d, "config.yaml")): 
