@@ -12,6 +12,10 @@ Same small model, same computer, the same 128 questions with checked answers:
 
 A bigger model went from 123 to 126 to 128. After the missing question types were added to code mode, the small model was asked the same 128 again and got all of them.
 
+## Big AI companies are doing this too
+
+The idea behind code mode, letting the AI write a short program instead of making many tool calls, has been published by [Cloudflare](https://blog.cloudflare.com/code-mode/) and by [Anthropic](https://www.anthropic.com/engineering/code-execution-with-mcp), who make Claude. This project is a free version you can run at home. It is not made or endorsed by either company.
+
 ## What is in here
 
 | Folder | What it is | Start with |
