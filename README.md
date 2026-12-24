@@ -20,6 +20,21 @@ A bigger model went from 123 to 126 to 128. After the missing question types wer
 | [`tuning`](tuning) | Every setting that was changed on the model, the engine and the agent, what it did, and more to try | [`tuning/HANDOVER.md`](tuning/HANDOVER.md) |
 | [`souls`](souls) | A ready-made personality and rule sheet for each agent, including the ones you escalate to | [`souls/HANDOVER.md`](souls/HANDOVER.md) |
 
+## Is it safe to download and use?
+
+It is free (MIT licence) and every file is plain text you can read before you run anything. Downloading it changes nothing on your computer. No one can promise any code is risk free, so here is what it does:
+
+- **The installer** copies the code mode plugin into [Hermes Agent](https://github.com/NousResearch/hermes-agent) and switches it on. It adds two small files to your Hermes folder. With `--small-model` it also changes one setting, and saves a copy of the old settings first.
+- **Scripts** that the AI writes run in a locked box ([Deno](https://deno.com)).
+- **The internet:** some of code mode's look-ups read public websites, for example for security advisories. They only work when it is asked something that needs them.
+- **To switch it off:** `hermes plugins disable codemode`.
+
+If you want a second opinion, ask your own AI: *"Read this project and tell me what it would change on my computer. Do not run anything yet."*
+
+## Let your AI set it up for you
+
+If you use Claude, Codex or Gemini in a form that can read files and run commands, it can install and set this up with you, using the instructions here. Download the project, open the folder in that tool and give it the words below. A chat window that cannot touch your files can still talk you through the steps.
+
 ## The quickest way to use it
 
 Give this folder to your AI and say:
