@@ -106,6 +106,8 @@ On 16 hard questions about a real 441-file app, the 9B went from 8 right to 12, 
 
 ## Add your own
 
+After adding or changing a file in the downloaded folder, run the same `install.py` line again to copy it in, then start a new chat. Files you added yourself are kept when you install again.
+
 **A saved script** is a JavaScript file in `codemode_scripts`. The first line tells the model when to use it, and it returns a plain `answer` sentence first, because small models read that and stop:
 
 ```js

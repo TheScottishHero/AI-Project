@@ -23,7 +23,10 @@ def main():
         if not os.path.exists(os.path.join(d, "config.yaml")): 
             if n and "--all" not in a: print(f"{n}: no such profile")
             continue
-        t = os.path.join(d, "plugins", "codemode"); shutil.rmtree(t, ignore_errors=True); shutil.copytree(os.path.join(HERE, "plugin", "codemode"), t, ignore=shutil.ignore_patterns("__pycache__", "config.json"))
+        t = os.path.join(d, "plugins", "codemode"); src = os.path.join(HERE, "plugin", "codemode")
+        mine = {f: open(f, "rb").read() for sub in ("codemode_scripts", "codemode_connectors") for f in glob.glob(os.path.join(t, sub, "*.*")) if not os.path.exists(os.path.join(src, sub, os.path.basename(f)))}   # your own additions are kept
+        shutil.rmtree(t, ignore_errors=True); shutil.copytree(src, t, ignore=shutil.ignore_patterns("__pycache__", "config.json"))
+        for f, b in mine.items(): open(f, "wb").write(b)
         c = os.path.join(d, "config.yaml"); s = open(c, encoding="utf-8").read()
         if "--small-model" in a and "tool_search:" not in "\n".join(l for l in s.splitlines() if not l.lstrip().startswith("#")):
             shutil.copy2(c, c + ".bak-toolsearch"); m = re.search(r"(?m)^tools:[ \t]*\n", s); add = "  tool_search:   # codemode: let the model see its tools directly\n    enabled: \"off\"\n"
