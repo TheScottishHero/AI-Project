@@ -1,5 +1,6 @@
 """Runs the example of every call against the live service. python3 connector_test.py [name part]"""
 import importlib.util,json,os,subprocess,sys,tempfile,concurrent.futures as cf
+[st.reconfigure(encoding="utf-8") for st in (sys.stdout,sys.stderr)]   # Windows: names with accents crashed the report
 H=os.path.dirname(os.path.abspath(__file__)); s=importlib.util.spec_from_file_location("cm",os.path.join(H,"codemode.py")); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); w=tempfile.mkdtemp(); pick=sys.argv[1] if len(sys.argv)>1 else ""
 def one(n):
     ex=m.API[n][5]

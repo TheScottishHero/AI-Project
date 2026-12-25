@@ -73,6 +73,8 @@ Your numbers will be different. Some settings will not apply to your model or en
 
 Eight one-minute videos show the ideas and the results: [Run Your Own AI: Explained in 60 Seconds](https://www.youtube.com/playlist?list=PLfNwYneqdlsM).
 
+Longer films for beginners, one step at a time, are on the same channel.
+
 ## Licence
 
 [MIT](LICENSE). Use it, change it and share it for free. It comes with no guarantee.

@@ -6,14 +6,15 @@
 Add --small-model for profiles that run a small model (about 14B or less): it turns off Hermes' tool search there, so the model sees
 how to use its tools. It makes each chat a few thousand tokens longer, so leave it off for bigger models.
 Needs Deno (https://deno.com) and Hermes Agent. Safe to run again to update."""
-import json, os, re, shutil, subprocess, sys
+import glob, json, os, re, shutil, subprocess, sys
 WIN = os.name == "nt"; HERE = os.path.dirname(os.path.abspath(__file__))
 HOME = os.environ.get("HERMES_HOME_DIR") or (os.path.join(os.environ["LOCALAPPDATA"], "hermes") if WIN else os.path.expanduser("~/.hermes"))
 def main():
     a = sys.argv[1:]
     if "-h" in a or "--help" in a: print(__doc__); return
     if not os.path.isdir(HOME): sys.exit(f"Hermes is not at {HOME}. Install Hermes Agent first, or set HERMES_HOME_DIR.")
-    if not (shutil.which("deno") or os.path.exists("/opt/homebrew/bin/deno")) and not WIN: sys.exit("Deno is missing. Mac: brew install deno   Others: https://deno.com")
+    winget = glob.glob(os.path.join(os.environ.get("LOCALAPPDATA", "/x"), "Microsoft", "WinGet", "Packages", "DenoLand*", "deno.exe"))
+    if not (shutil.which("deno") or os.path.exists("/opt/homebrew/bin/deno") or os.path.exists(os.path.expanduser("~/.deno/bin/deno" + (".exe" if WIN else ""))) or winget): sys.exit("Deno is missing. Windows: winget install DenoLand.Deno   Mac: brew install deno   Others: https://deno.com")
     hermes = shutil.which("hermes") or next((p for p in (os.path.join(HOME, "bin", "hermes.exe"), os.path.expanduser("~/.local/bin/hermes")) if os.path.exists(p)), None)
     if not hermes: sys.exit("cannot find the hermes command")
     names = ([] if "--profile" in a and "--all" not in a else [None]) + (sorted(os.listdir(os.path.join(HOME, "profiles"))) if "--all" in a and os.path.isdir(os.path.join(HOME, "profiles")) else [a[i + 1] for i, x in enumerate(a) if x == "--profile"])

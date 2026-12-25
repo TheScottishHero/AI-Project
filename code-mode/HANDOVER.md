@@ -55,6 +55,7 @@ This order matters. A small model that is simply given a new tool often ignores 
 You need Python 3.9 or newer, [Hermes Agent](https://github.com/NousResearch/hermes-agent), and [Deno](https://deno.com), which is the locked box that scripts run in.
 
 ```
+cd AI-Project/code-mode
 python3 install.py --profile NAME --small-model
 ```
 
@@ -66,7 +67,9 @@ Then set your own model's address in `~/.hermes/codemode/config.json` (Windows: 
 
 ## Check that it works
 
-Run all of these. Each one prints what failed.
+Run all of these from the `code-mode` folder. Each one prints what failed.
+
+Two checks need something of yours first. `llm.ask` calls your own model, so set its address in `config.json`. The board checks need a Hermes task board. Until then those few report a failure and everything else still works.
 
 | Command | What it proves |
 |---|---|

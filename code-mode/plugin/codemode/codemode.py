@@ -190,7 +190,7 @@ catch (e) { send({ done: true, failed: String(e?.message ?? e).slice(0, 900), lo
 Deno.exit(0);
 """
 def deno():
-    for p in (shutil.which("deno"), "/opt/homebrew/bin/deno", *glob.glob(os.path.join(os.environ.get("LOCALAPPDATA", "/x"), "Microsoft", "WinGet", "Packages", "DenoLand.Deno*", "deno.exe"))):
+    for p in (shutil.which("deno"), "/opt/homebrew/bin/deno", os.path.expanduser("~/.deno/bin/deno" + (".exe" if os.name == "nt" else "")), *glob.glob(os.path.join(os.environ.get("LOCALAPPDATA", "/x"), "Microsoft", "WinGet", "Packages", "DenoLand.Deno*", "deno.exe"))):
         if p and os.path.exists(p): return p
     sys.exit("error: Deno is not installed on this machine")
 def execute(code, inp, folder):
